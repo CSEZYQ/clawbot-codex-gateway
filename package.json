@@ -1,0 +1,43 @@
+{
+  "name": "clawbot-codex-gateway",
+  "version": "0.1.0",
+  "description": "微信连接 Codex 桌面端，支持多微信号 / Connect WeChat to Codex Desktop, supports multiple WeChat accounts.",
+  "type": "module",
+  "bin": {
+    "clawgw": "./dist/index.js",
+    "clawbot-codex-gateway": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check && npm test",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "start": "node ./dist/index.js __run",
+    "doctor": "node ./dist/index.js __doctor"
+  },
+  "keywords": [
+    "codex",
+    "clawbot",
+    "wechat",
+    "weixin",
+    "ilink"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
